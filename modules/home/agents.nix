@@ -161,7 +161,7 @@ in {
         };
         tui = {
           renderMermaid = true;
-          mouse = true;
+          mouse = false;
           # vimMode = true;
         };
         prewalk.enabled = false;
