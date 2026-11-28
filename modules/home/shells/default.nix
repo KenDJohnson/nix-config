@@ -8,6 +8,11 @@
   machine = machineLib.forConfig config;
   homeDir = config.home.homeDirectory;
   in-home = path: "${homeDir}/${path}";
+  tailscaleDarwinBin = pkgs.writeShellScriptBin "tailscale" ''
+    #!/bin/sh
+    export TAILSCALE_BE_CLI=1
+    exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"
+  '';
 in {
   imports = [
     ./zsh.nix
@@ -17,6 +22,11 @@ in {
   # programs.zellij = {
   #   enable = true;
   # };
+  home.packages =
+    []
+    ++ lib.optionals (pkgs.stdenv.hostPlatform.isDarwin && machine.hasRole "desktop") [
+      tailscaleDarwinBin
+    ];
   home.shell.enableShellIntegration = true;
   home.shell.enableNushellIntegration = true;
   home.sessionPath =
@@ -29,7 +39,6 @@ in {
     ++ lib.optionals (pkgs.stdenv.hostPlatform.isDarwin && machine.hasRole "desktop") [
       "/Applications/cmux.app/Contents/MacOS/"
       "/Applications/Paseo.app/Contents/Resources/bin/"
-      "/Applications/Tailscale.app/Contents/MacOS/"
     ];
   home.sessionVariables =
     {
