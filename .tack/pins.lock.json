@@ -1,0 +1,150 @@
+{
+  "$declared": {
+    "agenix": "github:ryantm/agenix",
+    "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/3",
+    "fenix": "github:nix-community/fenix",
+    "gws": "github:googleworkspace/cli",
+    "herdr": "github:herdrdev/herdr",
+    "home-manager": "github:nix-community/home-manager/master",
+    "nix-darwin": "github:nix-darwin/nix-darwin/master",
+    "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
+    "nockchain-src": "github:zorp-corp/nockchain?rev=86a4a5bbd9b7dd27fecd1fa1c9c94b85277d6123",
+    "omp": "github:can1357/oh-my-pi/main",
+    "pyproject-build-systems": "github:pyproject-nix/build-system-pkgs",
+    "pyproject-nix": "github:pyproject-nix/pyproject.nix",
+    "ragenix": "github:yaxitech/ragenix",
+    "rust-overlay": "github:oxalica/rust-overlay",
+    "tack-src": "github:manic-systems/tack/v2.0.0",
+    "uv2nix": "github:pyproject-nix/uv2nix"
+  },
+  "agenix": {
+    "lastModified": 1792507013,
+    "narHash": "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U=",
+    "owner": "ryantm",
+    "repo": "agenix",
+    "rev": "5e5b88a0c8e56f291a108c2fe9934054d9745b2e",
+    "type": "github"
+  },
+  "determinate": {
+    "lastModified": 1792199853,
+    "narHash": "sha256-XUYVhEyY9AvkRj6T+LgSz88PdXrvY/5VXtgGQXA4sTk=",
+    "rev": "5f516660eb6faa93f5cb83ef493345967ca719ef",
+    "revCount": 444,
+    "type": "tarball",
+    "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/3.23.3/01a14772-d2d9-7030-899c-f1e2c8b9ba1b/source.tar.gz"
+  },
+  "fenix": {
+    "lastModified": 1792494797,
+    "narHash": "sha256-W0hLL8YLjWT/QlHcnNbON3EeDostg+GD9fw6rv4jbyY=",
+    "owner": "nix-community",
+    "repo": "fenix",
+    "rev": "e77f56ee0521b21e5a987dd3e88b6bb367d777a7",
+    "type": "github"
+  },
+  "gws": {
+    "lastModified": 1774983075,
+    "narHash": "sha256-YyNIHbyZrLlXYtWxZY8Um19MsnLharmS+nWGWO89fsA=",
+    "owner": "googleworkspace",
+    "repo": "cli",
+    "rev": "a3768d0e82ad83cca2da97724e46bea4ff0e6dbd",
+    "type": "github"
+  },
+  "herdr": {
+    "lastModified": 1787161794,
+    "narHash": "sha256-sEGIN3dLZasaHob3EHscWBCIQHflMQVchYmzgsETDk4=",
+    "owner": "herdrdev",
+    "repo": "herdr",
+    "rev": "9eb521456ac0d19d3ab3d9d7cea3cca10baa8a4c",
+    "type": "github",
+    "tag": "v0.8.2",
+    "version": "0.8.2"
+  },
+  "home-manager": {
+    "lastModified": 1792495086,
+    "narHash": "sha256-TyoYH983Nsc++1scw0SoOEKshPSJWJDxK7tTmuZ974M=",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "ec80131710bffcdf3b8498cf41f3a0579833b023",
+    "type": "github"
+  },
+  "nix-darwin": {
+    "lastModified": 1792366139,
+    "narHash": "sha256-jto4pdsl0bgErQ5vaMc3gOyj//PILLRJuqX3I7fUk6s=",
+    "owner": "nix-darwin",
+    "repo": "nix-darwin",
+    "rev": "f0ec2b3fae4df92ea7788359aef9e07bb88d720f",
+    "type": "github"
+  },
+  "nixpkgs": {
+    "lastModified": 1792488032,
+    "narHash": "sha256-RkAXQ3+a5rHMiP97Er7AawR1kvEXX9tK1mhiWedOPTc=",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "e513db7b0a65def6f6e17bb55195dfe510871944",
+    "type": "github"
+  },
+  "nockchain-src": {
+    "lastModified": 1785432425,
+    "narHash": "sha256-tqDAAviHp8tUKMJKVbzT2atKYIy6dkZOfG0t+YJPT1Y=",
+    "owner": "zorp-corp",
+    "repo": "nockchain",
+    "rev": "86a4a5bbd9b7dd27fecd1fa1c9c94b85277d6123",
+    "type": "github"
+  },
+  "omp": {
+    "lastModified": 1792524674,
+    "narHash": "sha256-nm1Ou9ki0eQlSbT9EzXg1RIVRmuKHfXMyn3EXlP444s=",
+    "owner": "can1357",
+    "repo": "oh-my-pi",
+    "rev": "1882f586a73b6548e2639a0ae597e8a11d6c0b3a",
+    "type": "github"
+  },
+  "pyproject-build-systems": {
+    "lastModified": 1792499785,
+    "narHash": "sha256-mGOkvueuMGSRiD75ccxFzfEvSlIU9ztjFluHMKOtogY=",
+    "owner": "pyproject-nix",
+    "repo": "build-system-pkgs",
+    "rev": "a17819c85163988e063806ffc4f6d2716bc8ead8",
+    "type": "github"
+  },
+  "pyproject-nix": {
+    "lastModified": 1791657700,
+    "narHash": "sha256-vcCAvhtA7hG+/gOge29hYHy7I/dLkIsr5nLx4sFEQic=",
+    "owner": "pyproject-nix",
+    "repo": "pyproject.nix",
+    "rev": "ddc400a6883b042646d0940e65971bb7f7e96107",
+    "type": "github"
+  },
+  "ragenix": {
+    "lastModified": 1761832913,
+    "narHash": "sha256-VCNVjjuRvrKPiYYwqhE3BAKIaReiKXGpxGp27lZ0MFM=",
+    "owner": "yaxitech",
+    "repo": "ragenix",
+    "rev": "83bccfdea758241999f32869fb6b36f7ac72f1ac",
+    "type": "github"
+  },
+  "rust-overlay": {
+    "lastModified": 1792480937,
+    "narHash": "sha256-arni7i+yH5ZnkvAN9UotvhMml5+fZyXcMHpiOvI3WFY=",
+    "owner": "oxalica",
+    "repo": "rust-overlay",
+    "rev": "5424e1e6dda30b0626935d2a03a6526db4858d60",
+    "type": "github"
+  },
+  "tack-src": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "393ed432b3321a44a87e8a588552b51d5dad8f6e",
+    "narHash": "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=",
+    "lastModified": 1795730888
+  },
+  "uv2nix": {
+    "lastModified": 1792151315,
+    "narHash": "sha256-PMtgvHuGijoIAtPtrBm7kJOI6fxzX4LYPAIK+QVGY+Y=",
+    "owner": "pyproject-nix",
+    "repo": "uv2nix",
+    "rev": "7aba73a3d85454f1118f8cf9de97979b4d26bcac",
+    "type": "github"
+  }
+}

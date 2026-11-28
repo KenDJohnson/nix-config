@@ -40,7 +40,7 @@
   # renders agentd-export's config and adds the forced-command line for the
   # mini's key. Delete the hand-written agentd line from
   # ~/.ssh/authorized_keys when switching; it would match first.
-  imports = [inputs.agentd.darwinModules.agentd-export];
+  imports = [inputs.personal.agentd.darwinModules.agentd-export];
   programs.agentd-export = {
     enable = true;
     user = "kjohnson";

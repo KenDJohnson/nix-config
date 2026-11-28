@@ -1,0 +1,5 @@
+# Keep agentd-snap’s bytes (and its Full Disk Access grant) until an explicit agentd update.
+# Its nixpkgs and nix-darwin come from agentd's own flake.lock.
+[inputs.personal.agentd]
+url = "git+ssh://git@github.com/KenDJohnson/adhd-agent.git"
+frozen = "5ffa44e664fc13fe3b765ce2e17c66b2e4c2d2c4"

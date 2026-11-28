@@ -1,0 +1,64 @@
+[inputs.system.nixpkgs]
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+
+[inputs.system.nix-darwin]
+url = "github:nix-darwin/nix-darwin/master"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.system.home-manager]
+url = "github:nix-community/home-manager/master"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.system.determinate]
+url = "https://flakehub.com/f/DeterminateSystems/determinate/3"
+
+[inputs.python.pyproject-nix]
+url = "github:pyproject-nix/pyproject.nix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.python.uv2nix]
+url = "github:pyproject-nix/uv2nix"
+follows = { nixpkgs = "nixpkgs", pyproject-nix = "pyproject-nix" }
+
+[inputs.python.pyproject-build-systems]
+url = "github:pyproject-nix/build-system-pkgs"
+follows = { nixpkgs = "nixpkgs", pyproject-nix = "pyproject-nix", uv2nix = "uv2nix" }
+
+[inputs.rust.fenix]
+url = "github:nix-community/fenix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.rust.rust-overlay]
+url = "github:oxalica/rust-overlay"
+follows = { nixpkgs = "nixpkgs" }
+
+# Raw tree at an exact commit, not a moving flake or a flat-file download.
+[inputs.rust.nockchain-src]
+url = "github:zorp-corp/nockchain?rev=86a4a5bbd9b7dd27fecd1fa1c9c94b85277d6123"
+type = "fetch"
+
+[inputs.secrets.agenix]
+url = "github:ryantm/agenix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.secrets.ragenix]
+url = "github:yaxitech/ragenix"
+follows = { nixpkgs = "nixpkgs", rust-overlay = "rust-overlay" }
+
+[inputs.tools.gws]
+url = "github:googleworkspace/cli"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.agents.omp]
+url = "github:can1357/oh-my-pi/main"
+follows = { nixpkgs = "nixpkgs", rust-overlay = "rust-overlay" }
+
+[inputs.agents.herdr]
+url = "github:herdrdev/herdr"
+tag = "v{version}"
+
+# Upgrade the CLI source and both generated resolvers together.
+[inputs.tools.tack-src]
+url = "github:manic-systems/tack/v2.0.0"
+type = "fetch"
+frozen = "393ed432b3321a44a87e8a588552b51d5dad8f6e"

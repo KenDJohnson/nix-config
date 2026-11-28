@@ -6,7 +6,7 @@
   user = config.system.primaryUser;
   homeDirectory = config.users.users.${user}.home;
 in {
-  imports = [inputs.agentd.darwinModules.default];
+  imports = [inputs.personal.agentd.darwinModules.default];
 
   # Shared memory backend for the personal Macs. After restoring its database:
   # CODEX_HOME="$HOME/.local/share/hindsight/codex" codex login

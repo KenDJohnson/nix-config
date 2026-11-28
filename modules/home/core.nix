@@ -52,6 +52,7 @@ in {
         zstd
         gh
         zola
+        tack
         nu_scripts
         fontconfig
         nerd-fonts.fira-code

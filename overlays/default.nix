@@ -1,5 +1,7 @@
 {inputs}: [
   (final: prev: {
+    # Our pinned nixpkgs has tack 1.x, which cannot maintain these v2 pins.
+    tack = final.callPackage (inputs.tack-src + "/nix/package.nix") {};
     hindsight = final.callPackage ../pkgs/hindsight {inherit inputs;};
     hindsight-control-plane = final.callPackage ../pkgs/hindsight-control-plane.nix {};
 
@@ -25,7 +27,7 @@
     in
       final.callPackage ../pkgs/nockchain.nix {
         src = inputs.nockchain-src;
-        revision = inputs.nockchain-src.rev;
+        revision = inputs._meta.nockchain-src.rev;
         inherit rustPlatform;
       };
 
