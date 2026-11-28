@@ -1,29 +1,5 @@
-{inputs, pkgs, ...}: {
-  machine.profiles.personal = true;
-  machine.profiles.work = false;
-  machine.roles.desktop = true;
+{inputs, ...}: {
   determinateNix.determinateNixd.builder.memoryBytes = 17179869184;
-  devTools = {
-    enable = true;
-    languages = {
-      cpp = true;
-      node = true;
-      python = true;
-      nix = true;
-      rust = true;
-      zig = true;
-    };
-    latex = true;
-  };
-  networkingTools = true;
-  agents = {
-    enable = true;
-    omp = {
-      enableConfig = true;
-      # The mini's HTTPS API is reachable only within the Tailscale network.
-      hindsight.apiUrl = "https://kens-mac-mini.thrush-mimosa.ts.net:8443";
-    };
-  };
 
   services.nockchain-peer = {
     enable = false;

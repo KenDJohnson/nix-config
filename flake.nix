@@ -67,65 +67,8 @@
     agentd.url = "git+ssh://git@github.com/KenDJohnson/adhd-agent.git";
   };
 
-  outputs = inputs @ {
-    self,
-    nix-darwin,
-    nixpkgs,
-    home-manager,
-    agenix,
-    ragenix,
-    gws,
-    ...
-  }: let
-    lib = import ./lib/mkSystem.nix {inherit inputs;};
-
-    hosts = {
-      "Kens-Mac-mini" = {
-        hostDir = "kens-mac-mini";
-        system = "aarch64-darwin";
-        platform = "darwin";
-        username = "kjohnson";
-        homeDirectory = "/Users/kjohnson";
-      };
-      "Kens-MBP" = {
-        hostDir = "kens-mbp";
-        system = "aarch64-darwin";
-        platform = "darwin";
-        username = "kjohnson";
-        homeDirectory = "/Users/kjohnson";
-      };
-      # OCX laptop
-      "Kens-MacBook-Pro" = {
-        hostDir = "ocx-mbp";
-        system = "aarch64-darwin";
-        platform = "darwin";
-        username = "ken";
-        homeDirectory = "/Users/ken";
-      };
-    };
-
-    darwinHosts =
-      nixpkgs.lib.filterAttrs
-      (name: cfg: cfg.platform == "darwin")
-      hosts;
-  in {
-    darwinConfigurations =
-      builtins.mapAttrs
-      (name: hostConfig: lib.mkDarwinHost {inherit hostConfig;})
-      darwinHosts;
-
-    # Standalone home-manager configurations for Linux
-    homeConfigurations = {
-      # Uncomment and configure when ready:
-      # "dev-vm" = lib.mkHomeConfig {
-      #   hostConfig = {
-      #     hostDir = "linux-vm";
-      #     system = "x86_64-linux";
-      #     platform = "linux";
-      #     username = "kjohnson";
-      #     homeDirectory = "/home/kjohnson";
-      #   };
-      # };
-    };
+  outputs = inputs: import ./default.nix {
+    inherit inputs;
+    revision = inputs.self.rev or inputs.self.dirtyRev or null;
   };
 }
