@@ -2,7 +2,7 @@
   pkgs,
   lib,
   config,
-  inputs,
+  revision,
   ...
 }: let
   primaryUser = config.system.primaryUser;
@@ -50,7 +50,7 @@ in {
   };
 
   system = {
-    configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
+    configurationRevision = revision;
     stateVersion = 6;
   };
 }

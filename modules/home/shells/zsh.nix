@@ -33,8 +33,11 @@ in {
     };
     shellAliases.ls = "ls --color=auto";
     shellAliases.ll = "ls -lahrts";
-    shellAliases.nixswitch = "sudo darwin-rebuild switch --flake /etc/nix-darwin/.#$(hostname -s)";
-    shellAliases.nixpkgup = "(cd /etc/nix-darwin/ && sudo nix flake update nixpkgs)";
+    shellAliases.nixswitch =
+      if pkgs.stdenv.hostPlatform.isDarwin
+      then "sudo darwin-rebuild switch --flake /etc/nix-darwin/.#$(hostname -s)"
+      else ''nh home switch --configuration "$(hostname -s)" "''${NIX_CONFIG_DIR:-.}"'';
+    shellAliases.nixpkgup = ''(cd "''${NIX_CONFIG_DIR:-.}" && ${lib.getExe pkgs.tack} update nixpkgs)'';
 
     oh-my-zsh = {
       enable = true;

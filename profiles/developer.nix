@@ -1,11 +1,13 @@
-{...}: {
-  machine.profiles.personal = true;
-  machine.roles.server = true;
+{
   devTools = {
     enable = true;
     languages = {
+      cpp = true;
+      node = true;
+      python = true;
       nix = true;
       rust = true;
+      zig = true;
     };
   };
 }
