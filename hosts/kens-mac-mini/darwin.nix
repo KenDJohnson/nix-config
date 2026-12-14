@@ -6,31 +6,7 @@
   user = config.system.primaryUser;
   homeDirectory = config.users.users.${user}.home;
 in {
-  imports = [inputs.agentd.darwinModules.default];
-
-  machine.profiles.personal = true;
-  machine.roles.desktop = true;
-  devTools = {
-    enable = true;
-    languages = {
-      cpp = true;
-      node = true;
-      python = true;
-      nix = true;
-      rust = true;
-      zig = true;
-    };
-    latex = true;
-  };
-  networkingTools = true;
-  agents = {
-    enable = true;
-    omp = {
-      enableConfig = true;
-      hindsight.apiUrl = "https://kens-mac-mini.thrush-mimosa.ts.net:8443";
-    };
-  };
-  ida.enable = true;
+  imports = [inputs.personal.agentd.darwinModules.default];
 
   # Shared memory backend for the personal Macs. After restoring its database:
   # CODEX_HOME="$HOME/.local/share/hindsight/codex" codex login
@@ -97,7 +73,7 @@ in {
     enable = true;
     user = config.system.primaryUser;
     # The MacBook: agentd runs ssh with these settings itself and reaches
-    # agentd-export there (programs.agentd-export in hosts/kens-mbp.nix;
+    # agentd-export there (programs.agentd-export in hosts/kens-mbp/darwin.nix;
     # docs/setup.md §3, §21).
     hosts.mbp = {
       hostname = "Kens-MBP";

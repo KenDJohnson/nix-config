@@ -1,0 +1,14 @@
+{
+  "$declared": {
+    "agentd": "git+ssh://git@github.com/KenDJohnson/adhd-agent.git"
+  },
+  "agentd": {
+    "lastModified": 1793288653,
+    "narHash": "sha256-QK+jpXVdGGR+cboCCr8kITU0+36dtgoRDkz/yRHG3Ew=",
+    "ref": "refs/heads/main",
+    "rev": "5ffa44e664fc13fe3b765ce2e17c66b2e4c2d2c4",
+    "revCount": 41,
+    "type": "git",
+    "url": "ssh://git@github.com/KenDJohnson/adhd-agent.git"
+  }
+}

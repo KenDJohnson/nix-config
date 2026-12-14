@@ -9,6 +9,7 @@
   regular-emacs-dir = "${config.xdg.configHome}/emacs-regular";
   emacs-package = pkgs.emacs;
   emacs-packages = pkgs.emacsPackagesFor emacs-package;
+  grammarExtension = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
   treesit-grammars = emacs-packages.treesit-grammars.with-grammars (grammars:
     with grammars; [
       tree-sitter-bash
@@ -134,23 +135,23 @@ in {
             target = "${doom-dir}lisp/gh-preview-runtime.el";
           };
           doom-treesit-typescript-dylib = {
-            enable = true;
+            enable = pkgs.stdenv.hostPlatform.isDarwin;
             source = "${treesit-grammars}/lib/libtree-sitter-typescript.dylib";
             target = "${config.xdg.configHome}/emacs/.local/etc/tree-sitter/libtree-sitter-typescript.dylib";
           };
           doom-treesit-typescript-so = {
             enable = true;
-            source = "${treesit-grammars}/lib/libtree-sitter-typescript.dylib";
+            source = "${treesit-grammars}/lib/libtree-sitter-typescript${grammarExtension}";
             target = "${config.xdg.configHome}/emacs/.local/etc/tree-sitter/libtree-sitter-typescript.so";
           };
           doom-treesit-tsx-dylib = {
-            enable = true;
+            enable = pkgs.stdenv.hostPlatform.isDarwin;
             source = "${treesit-grammars}/lib/libtree-sitter-tsx.dylib";
             target = "${config.xdg.configHome}/emacs/.local/etc/tree-sitter/libtree-sitter-tsx.dylib";
           };
           doom-treesit-tsx-so = {
             enable = true;
-            source = "${treesit-grammars}/lib/libtree-sitter-tsx.dylib";
+            source = "${treesit-grammars}/lib/libtree-sitter-tsx${grammarExtension}";
             target = "${config.xdg.configHome}/emacs/.local/etc/tree-sitter/libtree-sitter-tsx.so";
           };
           emacs-regular-early-init = {

@@ -419,17 +419,12 @@ do --env {
 
 
 def nixswitch [--no-remote] {
-  # ^sudo darwin-rebuild switch --flake ($env.NIX_CONFIG_DIR | path join $".#(^scutil --get LocalHostName)")
-  let remote = (not $no_remote) and (hostname) == "Kens-Mac-mini"
-  let subcmd = if (is-darwin) {
-    "darwin"
+  if not (is-darwin) {
+    nh home switch --configuration (hostname) --ask ($env.NIX_CONFIG_DIR? | default '.')
+  } else if (not $no_remote) and (hostname) == "Kens-Mac-mini" {
+    nh darwin switch --hostname (hostname) --ask --build-host Kens-MBP $env.NIX_CONFIG_DIR
   } else {
-    "home"
-  }
-  if $remote {
-    nh $subcmd switch --hostname (hostname) --ask --build-host Kens-MBP $env.NIX_CONFIG_DIR
-  } else {
-    nh $subcmd switch --hostname (hostname) --ask $env.NIX_CONFIG_DIR
+    nh darwin switch --hostname (hostname) --ask $env.NIX_CONFIG_DIR
   }
 }
 def "nixswitch doom" [] {

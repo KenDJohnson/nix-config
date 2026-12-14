@@ -33,7 +33,8 @@
     ])
     variableValues));
   expandVariables = value: replaceStrings (attrNames variablesMap) (attrValues variablesMap) (toString value);
-  scalarEnv = filterAttrs (name: _: name != "TERM") (mapAttrs (_: expandVariables) (osConfig.environment.variables // config.home.sessionVariables // baseNushellEnv));
+  systemVariables = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin osConfig.environment.variables;
+  scalarEnv = filterAttrs (name: _: name != "TERM") (mapAttrs (_: expandVariables) (systemVariables // config.home.sessionVariables // baseNushellEnv));
   prependSearchVariable = name: values: ''
     mut current_${name} = ($env.${name}? | default [])
     if (($current_${name} | describe) == "string") {
@@ -42,8 +43,7 @@
     $env.${name} = ${toNu (map expandVariables values)} ++ ($current_${name} | where $it != "")
   '';
   sessionSearchEnv = concatLines (mapAttrsToList prependSearchVariable config.home.sessionSearchVariables);
-  ghosttyIntegration = lib.getOutput "shell_integration" pkgs.ghostty-bin;
-  # sessionPath = config.home.sessionPath
+  ghosttyIntegration = lib.getOutput "shell_integration" config.programs.ghostty.package;
 
   systemPath = osConfig.environment.systemPath |> expandVariables |> lib.splitString ":" |> toNu;
 
@@ -76,8 +76,7 @@ in {
         }
 
 
-        # $env.XDG_DATA_DIRS ++= [ "${ghosttyIntegration.outPath}" ]
-        $env.PATH = ${systemPath} ++ $env.PATH;
+        ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin "$env.PATH = ${systemPath} ++ $env.PATH;"}
 
         ${sessionSearchEnv}
 
@@ -100,7 +99,7 @@ in {
           ($nu.default-config-dir | path join 'scripts')
           ($nu.default-config-dir | path join 'modules')
           ${lib.getLib pkgs.nu_scripts}/share/nu_scripts/modules/
-          ${ghosttyIntegration.outPath}/nushell/vendor/autoload
+          ${lib.optionalString config.programs.ghostty.enable "${ghosttyIntegration}/nushell/vendor/autoload"}
         ];
 
         use core.nu

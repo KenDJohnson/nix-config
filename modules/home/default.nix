@@ -1,5 +1,7 @@
-{...}: {
+{host, inputs, ...}: {
   imports = [
+    ../machine.nix
+    inputs.agenix.homeManagerModules.default
     ./agent-tools.nix
     ./agents.nix
     ./core.nix
@@ -17,5 +19,6 @@
     ./networking.nix
     ./llm.nix
     ./tern.nix
-  ];
+  ] ++ host.sharedModules;
+  home = {inherit (host) username homeDirectory;};
 }
