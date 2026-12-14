@@ -19,6 +19,8 @@ nix build -f . darwinConfigurations.Kens-MBP.system
 nix eval -f . homeConfigurations.dev-vm.activationPackage.drvPath --raw
 ```
 
+The desktop role installs `omp-t3` for T3 Code. Under **Settings → Providers → Pi**, set **Binary Path** to the output of `command -v omp-t3` and leave **Arguments** blank. The shim uses your existing `omp`; if the GUI cannot find it, set `OMP_PATH` in the provider environment. Automatic filing of public GitHub issues is off unless you set `OMPT3_ISSUES=1`.
+
 ## Update dependencies
 
 Builds read the committed [tack](https://docs.manic.systems/tack/) locks; the CLI is needed only to maintain them. The configuration installs tack 2.0.0. Before switching, enter `nix shell github:manic-systems/tack/393ed432b3321a44a87e8a588552b51d5dad8f6e` for the same CLI. Run updates as your user in a writable checkout, then build and review the lock diff before deploying.
@@ -27,7 +29,7 @@ Builds read the committed [tack](https://docs.manic.systems/tack/) locks; the CL
 tack look
 tack update system             # nixpkgs, nix-darwin, Home Manager, Determinate
 tack update python
-tack update agents             # omp and herdr
+tack update agents             # omp, omp-t3 and herdr
 tack update omp                # one pin
 ```
 

@@ -53,6 +53,11 @@ follows = { nixpkgs = "nixpkgs" }
 url = "github:can1357/oh-my-pi/main"
 follows = { nixpkgs = "nixpkgs", rust-overlay = "rust-overlay" }
 
+[inputs.agents.omp-t3]
+url = "github:hashangit/omp-t3"
+type = "fetch"
+tag = "v{version}"
+
 [inputs.agents.herdr]
 url = "github:herdrdev/herdr"
 tag = "v{version}"

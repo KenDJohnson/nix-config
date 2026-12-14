@@ -2,6 +2,10 @@
   (final: prev: {
     # Our pinned nixpkgs has tack 1.x, which cannot maintain these v2 pins.
     tack = final.callPackage (inputs.tack-src + "/nix/package.nix") {};
+    omp-t3 = final.callPackage ../pkgs/omp-t3.nix {
+      src = inputs.omp-t3;
+      inherit (inputs._meta.omp-t3) version;
+    };
     hindsight = final.callPackage ../pkgs/hindsight {inherit inputs;};
     hindsight-control-plane = final.callPackage ../pkgs/hindsight-control-plane.nix {};
 
